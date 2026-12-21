@@ -4,9 +4,10 @@
 # from the template and add your own build and test workflow alongside it.
 # If your default branch isn't `main`, change it under `push` below.
 #
-# Versions: current major releases only, and nothing released less than 7
+# Versions: current major releases only, and nothing released less than 3
 # days ago (supply-chain cool-down; see AGENTS.md). Actions are pinned to the
-# commit SHA of a release, and Dependabot bumps them after the same 7 days.
+# commit SHA of a release, and Dependabot bumps them on its weekly run once
+# a release is 3 days old.
 # The checks use the runner's own Python 3.14 and ShellCheck rather than
 # extra setup actions: fewer third-party dependencies. GitHub rebuilds hosted
 # runner images weekly, so the image (and the tools in it) is the one part

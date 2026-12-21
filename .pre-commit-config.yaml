@@ -6,7 +6,7 @@
 # what's being committed. They're a local first line that --no-verify skips;
 # GitHub push protection and the main-protection ruleset are the backstop.
 #
-# Versions follow AGENTS.md: current releases at least 7 days old, pinned to
+# Versions follow AGENTS.md: current releases at least 3 days old, pinned to
 # the release's commit SHA (a tag can be moved). Don't run
 # `pre-commit autoupdate`: it takes the newest release, however new. Bump
 # with the dependency-check skill (.agents/skills/dependency-check/).
@@ -23,7 +23,7 @@ repos:
       - id: gitleaks
         # gitleaks is built from source with Go. Without a pinned version,
         # pre-commit uses the machine's Go, or, when there is none, downloads
-        # the newest Go release, which skips the 7-day rule. Pinning makes
+        # the newest Go release, which skips the 3-day rule. Pinning makes
         # every machine build with this exact, checked version (pre-commit
         # downloads it from go.dev on first install). When you bump gitleaks,
         # check the `go` line in its go.mod is no higher than this; if it is,

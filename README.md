@@ -15,7 +15,7 @@ It's my own working setup and it keeps evolving. Fork it, or take the pieces you
 - **Protection on GitHub.** One script applies a `main` ruleset (PRs only, CI must pass), secret scanning, push protection and Dependabot. Templates don't copy these settings, so every new repo needs them applied.
 - **A lint hook that costs no tokens.** After each edit Claude makes, the project's own formatters and linters run, in monorepos too. Only what they can't fix goes back to Claude.
 - **Planning and thinking skills.** Requirements, research and build guides, plus tree-of-thought, trade-off analysis and strategy frameworks.
-- **A supply-chain rule.** Use current major versions only, nothing released in the last 7 days, and exact pins.
+- **A supply-chain rule.** Use current major versions only, nothing released in the last 3 days, and exact pins.
 
 ## Quick start
 
