@@ -72,7 +72,7 @@ These three chain together: elicit requirements → research the approach → sp
 | `doc-generator` | Creates and updates READMEs, AGENTS.md, docstrings, API docs, changelogs and ADRs; doubles as the pre-PR doc gate | Docs need writing, or a non-trivial PR is about to open |
 | `refactorer` | Framework upgrades, dependency migrations and pattern modernisation, with incremental, test-verified changes | Refactor or migration work is scoped |
 | `code-optimiser` | Finds bottlenecks, N+1 queries, unnecessary allocations and algorithmic waste; reports before editing | Performance is a concern |
-| `dependency-check` | Checks a dependency before it's added or bumped: current major, released at least 7 days ago, pinned exactly | Adding or upgrading a package, action, image, runtime or hook; setting up a new repo |
+| `dependency-check` | Checks a dependency before it's added or bumped: current major, released at least 3 days ago, pinned exactly | Adding or upgrading a package, action, image, runtime or hook; setting up a new repo |
 | `debugging` | Reproduce, narrow down, one hypothesis at a time, fix the root cause, then a regression test that fails without the fix | A bug, failing test or CI job, or unexpected behaviour, before proposing a fix |
 | `commit-and-pr` | Checks the branch name, staging, local checks and pre-PR gates, then writes the Conventional Commits message and the PR body from the template | The change is ready to commit, or you need the commit or PR text |
 | `adopt-toolkit` | Brings the toolkit into an existing repo that wasn't made from the template: takes stock, lets you pick the pieces, copies what's missing and merges what exists, never overwriting | Adding the toolkit to an existing project (run it with a toolkit checkout and the target repo) |
@@ -159,7 +159,7 @@ Installed once per clone with `.githooks/setup-hooks.sh`; the first-run setup sc
 | `commit-msg` | After writing the commit message | Validates the Conventional Commits format (`type(scope): description`). The description can start with a lowercase letter, a digit or an acronym |
 | `pre-push` | Before each push | Checks every branch being pushed, not just the checked-out one. Blocks pushing straight to the default branch, and checks `type/slug` names (short slugs like `fix/ci` are fine) |
 
-**Scanners:** gitleaks and pre-commit-hooks are maintained tools, pinned to release commit SHAs under the 7-day rule. The Go version that builds gitleaks is pinned too, because without it pre-commit downloads the newest Go on a machine that has none. Don't update them with `pre-commit autoupdate`, which takes the newest release however new: check the versions with the `dependency-check` skill when you set up a repo, and bump them the same way.
+**Scanners:** gitleaks and pre-commit-hooks are maintained tools, pinned to release commit SHAs under the 3-day rule. The Go version that builds gitleaks is pinned too, because without it pre-commit downloads the newest Go on a machine that has none. Don't update them with `pre-commit autoupdate`, which takes the newest release however new: check the versions with the `dependency-check` skill when you set up a repo, and bump them the same way.
 
 **False positives:** for a deliberate example in code, add a `gitleaks:allow` comment on that line. For a whole file or finding, use `.gitleaksignore`.
 
@@ -185,7 +185,7 @@ Installed once per clone with `.githooks/setup-hooks.sh`; the first-run setup sc
         types_or: [sh, bash]
 ```
 
-Keep only the ones the project uses; each needs its tool installed (as a dev dependency, or on the PATH; in a uv project, `entry: uv run ruff check --force-exclude`). pre-commit's own hook repos for these tools would need pinning under the 7-day rule, and they run a second copy of the tool whose version can drift from the project's.
+Keep only the ones the project uses; each needs its tool installed (as a dev dependency, or on the PATH; in a uv project, `entry: uv run ruff check --force-exclude`). pre-commit's own hook repos for these tools would need pinning under the 3-day rule, and they run a second copy of the tool whose version can drift from the project's.
 
 **Scanning the whole repo:** the gitleaks hook only looks at what's staged, even with `pre-commit run --all-files`. Install gitleaks itself (`brew install gitleaks`), then run `gitleaks dir .` for the current files or `gitleaks git .` for the full history.
 
@@ -276,7 +276,7 @@ Read-only shell commands (`ls`, `cat`, `grep`, `find` without `-exec`, read-only
 - every git command that changes something (`add`, `commit`, `push`, `switch`, `stash`, …);
 - tests, linters and project scripts (`pytest`, `ruff`, `npm test`, `npm run`);
 - `gh` beyond reading;
-- `npx`, `npm install` and `npm ci`, which run dependency install scripts and skip the 7-day cool-down;
+- `npx`, `npm install` and `npm ci`, which run dependency install scripts and skip the 3-day cool-down;
 - `node`.
 
 Glob rules can't tell `git push` from `git push -uf`, or a `-n` flag from `-n` inside a commit message, so the template doesn't try: it leaves these to the classifier. **In manual mode that means a prompt for every commit, push and test run.** To cut that down, choose "Yes, and don't ask again" for the exact commands you trust, which saves them to your `.claude/settings.local.json`, or copy narrow opt-ins from `settings.example.jsonc`. Auto mode is the better fix.
